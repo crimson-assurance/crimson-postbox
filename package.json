@@ -1,35 +1,14 @@
 {
   "license": "MIT",
   "scripts": {
-    "postinstall": "npm run compile",
-    "backend": "node --use-strict node_modules/lasrest",
-    "lint": "eslint --cache src/main/frontend/index.js && lessc --npm-import --lint src/main/frontend/index.less && echo ✓",
-    "compile": "npm run webpack && npm run less && npm run assets",
-    "webpack": "webpack",
-    "webpack-watch": "webpack --progress --colors --watch",
-    "less": "lessc --npm-import --clean-css --source-map-less-inline --source-map-map-inline src/main/frontend/index.less src/main/resources/static/application.css",
-    "assets": "copy-assets src/main/resources/static",
-    "less-watch": "nodemon -e less --exec 'npm run less'"
+    "build": "node esbuild.mjs && npm run css && npm run assets",
+    "css": "cp node_modules/crimson-styleguide/dist/index.css src/main/resources/static/application.css",
+    "assets": "copy-assets src/main/resources/static"
   },
   "dependencies": {
-    "crimson-backend": "crimson-assurance/crimson-backend",
-    "eslint-config-standard": "^5.1.0",
-    "eslint-plugin-promise": "^1.0.8",
-    "eslint-plugin-standard": "^1.3.2",
-    "crimson-styleguide": "2.0.1",
-    "less": "^2.6.0",
-    "less-plugin-clean-css": "^1.5.1",
-    "less-plugin-npm-import": "^2.1.0"
+    "crimson-styleguide": "file:../crimson-styleguide"
   },
   "devDependencies": {
-    "babel-core": "^6.6.5",
-    "babel-loader": "^6.2.4",
-    "babel-preset-es2015": "^6.6.0",
-    "eslint": "^2.3.0",
-    "eslint-config-standard": "^5.1.0",
-    "eslint-plugin-promise": "^1.1.0",
-    "eslint-plugin-standard": "^1.3.2",
-    "webpack": "^1.12.14",
-    "nodemon": "^1.9.1"
+    "esbuild": "^0.24.0"
   }
 }

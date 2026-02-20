@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml"
-	  xmlns:th="http://www.thymeleaf.org" th:include="layout :: page">
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page}">
 
 <body>
 <div th:fragment="content">
@@ -17,7 +16,7 @@
 
 			<ul>
 				<li>
-					<a href="#" th:href="${#mvc.url('MC#index').build()}">Postkorb m50000</a>
+					<a href="/m50000/messages" th:href="@{/m50000/messages}">Postkorb m50000</a>
 				</li>
 			</ul>
 

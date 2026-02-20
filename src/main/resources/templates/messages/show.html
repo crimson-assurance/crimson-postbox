@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml"
-	  xmlns:th="http://www.thymeleaf.org" th:include="layout :: page">
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page}">
 
 <body>
 <div th:fragment="content">
@@ -11,24 +10,18 @@
 
 	<div class="row">
 		<div class="col-md-12">
-			<!--<div class="listing-header">-->
-				<!--<h2>Nachricht <span th:text="${message.entryId}">1234</span> <small>vom <span th-text="${message.date}">21.02.2016</span></small></h2>-->
-			<!--</div>-->
-
 
 			<div class="row">
 				<div class="col-md-12">
 					<div class="panel panel-default">
 
 						<div class="panel-heading">
-							<h3 class="panel-title">Nachricht <span th:text="${message.entryId}">1234</span> <small>vom <span th-text="${message.date}">21.02.2016</span></small></h3>
+							<h3 class="panel-title">Nachricht <span th:text="${message.entryId}">1234</span> <small>vom <span th:text="${message.date}">21.02.2016</span></small></h3>
 						</div>
 
 						<div class="panel-body">
 
 							<dl class="dl-horizontal">
-								<dt>EntryUri</dt>
-								<dd th:text="${message.entryUri}">Entry-Uri</dd>
 								<dt>Text</dt>
 								<dd th:text="${message.text}">lorem ipsum dolom</dd>
 								<dt>Bezug</dt>
@@ -41,7 +34,7 @@
 						</div>
 					</div>
 
-					<a href="#" class="btn btn-primary" th:href="${#mvc.url('MC#index').build()}">Nachrichtenübersicht</a>
+					<a href="#" class="btn btn-primary" th:href="@{/m50000/messages}">Nachrichtenubersicht</a>
 				</div>
 
 			</div>
